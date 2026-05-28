@@ -1,0 +1,359 @@
+/* ========================================================================
+   tables.css — Executive table, ranking, heatmap, weekly snapshot
+   Source: Sections 18-20
+   ======================================================================== */
+
+/* ========================================================================
+   18. RANKING + HEATMAP — Side-by-side ranking and heatmap grid
+   ======================================================================== */
+.pbi-ranking-heatmap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+/* Ranking items */
+.ranking-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  margin-bottom: 8px;
+  transition: all 0.3s ease;
+}
+.ranking-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.1);
+  transform: translateX(4px);
+}
+.ranking-position {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.ranking-position.pos-1 {
+  background: linear-gradient(135deg, rgba(212, 160, 23, 0.4), rgba(212, 160, 23, 0.15));
+  color: var(--accent-gold);
+  border: 1.5px solid rgba(212, 160, 23, 0.5);
+  box-shadow: 0 0 16px rgba(212, 160, 23, 0.3), 0 0 30px rgba(212, 160, 23, 0.1);
+  font-size: 0.9rem;
+}
+.ranking-position.pos-2 {
+  background: linear-gradient(135deg, rgba(192, 192, 192, 0.3), rgba(192, 192, 192, 0.1));
+  color: #c0c0c0;
+  border: 1px solid rgba(192, 192, 192, 0.4);
+  box-shadow: 0 0 10px rgba(192, 192, 192, 0.2);
+}
+.ranking-position.pos-3 {
+  background: linear-gradient(135deg, rgba(205, 127, 50, 0.3), rgba(205, 127, 50, 0.1));
+  color: #cd7f32;
+  border: 1px solid rgba(205, 127, 50, 0.4);
+  box-shadow: 0 0 10px rgba(205, 127, 50, 0.2);
+}
+.ranking-position:not(.pos-1):not(.pos-2):not(.pos-3) {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.ranking-name {
+  flex: 1;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.ranking-score {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--accent-gold);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 8px rgba(212, 160, 23, 0.15);
+}
+.ranking-bar-track {
+  flex: 1;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+  overflow: hidden;
+  min-width: 60px;
+}
+.ranking-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-gold), var(--accent-teal));
+  box-shadow: 0 0 8px rgba(17, 141, 255, 0.15);
+  transition: width 0.5s ease;
+  position: relative;
+}
+.ranking-bar-fill::after {
+  content: '';
+  position: absolute;
+  right: 0; top: 0;
+  width: 10px; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3));
+  border-radius: 0 4px 4px 0;
+}
+.ranking-medal {
+  font-size: 1.2rem;
+  margin-right: 4px;
+}
+.ranking-medal.gold { color: #ffd700; text-shadow: 0 0 8px rgba(255, 215, 0, 0.4); }
+.ranking-medal.silver { color: #c0c0c0; text-shadow: 0 0 8px rgba(192, 192, 192, 0.3); }
+.ranking-medal.bronze { color: #cd7f32; text-shadow: 0 0 8px rgba(205, 127, 50, 0.3); }
+/* Heatmap table */
+.heatmap-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 3px;
+  font-size: 0.76rem;
+}
+.heatmap-table th {
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  font-size: 0.68rem;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.heatmap-table td {
+  padding: 8px 10px;
+  text-align: center;
+  border-radius: 6px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: default;
+  transition: background-color 0.5s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.heatmap-table td:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.3);
+  z-index: 1;
+  position: relative;
+}
+.heatmap-table tr td:first-child {
+  text-align: left;
+  color: var(--text-primary);
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.03) !important;
+}
+.heatmap-label {
+  font-size: 0.72rem;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.heatmap-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+.heatmap-legend-bar {
+  flex: 1;
+  height: 10px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, rgba(17, 141, 255, 0.15), rgba(17, 141, 255, 0.4), rgba(212, 160, 23, 0.4), rgba(212, 160, 23, 0.7), rgba(253, 98, 94, 0.5));
+  max-width: 200px;
+}
+/* ========================================================================
+   19. EXECUTIVE TABLE — Sortable data table with zebra striping
+   ======================================================================== */
+.export-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.table-card {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--card-bg);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  padding: 4px;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+.exec-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.88rem;
+}
+.exec-table thead th {
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.55);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  font-size: 0.78rem;
+  border-bottom: 2px solid rgba(212, 160, 23, 0.15);
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  cursor: pointer;
+  user-select: none;
+  transition: color var(--transition-fast);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.exec-table thead th:hover {
+  color: var(--accent-gold);
+}
+.exec-table thead th .sort-icon {
+  margin-left: 4px;
+  font-size: 0.6rem;
+  opacity: 0.4;
+}
+.exec-table thead th.sorted .sort-icon { opacity: 1; color: var(--accent-gold); }
+.exec-table tbody tr {
+  transition: background 0.2s ease, border-left 0.2s ease;
+  border-left: 3px solid transparent;
+}
+.exec-table tbody tr:nth-child(even) {
+  background: rgba(17, 141, 255, 0.03);
+}
+.exec-table tbody tr:nth-child(odd) {
+  background: rgba(255, 255, 255, 0.02);
+}
+.exec-table tbody tr:hover {
+  background: rgba(212, 160, 23, 0.06);
+  border-left: 3px solid var(--accent-gold);
+}
+.exec-table td {
+  padding: 13px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  transition: color var(--transition-fast);
+  vertical-align: middle;
+}
+.exec-table td:first-child {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.exec-table tbody tr:hover td {
+  color: var(--text-primary);
+}
+.exec-table tbody tr:hover td:first-child {
+  color: var(--accent-gold);
+}
+/* Trend color coding in tables */
+.exec-table .trend-up,
+.exec-table .up { color: var(--accent-green); font-weight: 700; }
+.exec-table .trend-down,
+.exec-table .down { color: var(--accent-red); font-weight: 700; }
+.exec-table .trend-neutral,
+.exec-table .neutral { color: var(--text-muted); }
+/* ========================================================================
+   20. WEEKLY SNAPSHOT — Weekly comparison cards grid
+   ======================================================================== */
+.snapshot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+.snapshot-card {
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: all var(--transition-base);
+}
+.snapshot-card:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+.snapshot-name {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+.snapshot-values {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.snapshot-week {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.snapshot-week-label {
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.snapshot-week-value {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+.snapshot-trend {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+.snapshot-trend.up {
+  background: rgba(97, 216, 0, 0.1);
+  color: var(--accent-green);
+}
+.snapshot-trend.down {
+  background: rgba(253, 98, 94, 0.1);
+  color: var(--accent-red);
+}
+.snapshot-trend.neutral {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-muted);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

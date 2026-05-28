@@ -1,0 +1,262 @@
+/* ========================================================================
+   modals.css — Modals, fullscreen modal, report generator
+   Source: Sections 23-24 + Section 0 parts + incidence modal
+   ======================================================================== */
+
+/* ===== PREMIUM FULLSCREEN MODAL ===== */
+/* ===== FULLSCREEN MODAL ENHANCED ===== */
+.fullscreen-header { border-radius: 16px 16px 0 0; }
+.fullscreen-footer { border-radius: 0 0 16px 16px; }
+/* ===== FULLSCREEN TIMESTAMP STYLE ===== */
+/* ========================================================================
+   23. MODALS — Modal overlay, content, close button, report generator
+   ======================================================================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity 0.35s ease, backdrop-filter 0.35s ease;
+  pointer-events: auto;
+}
+.modal-overlay.active {
+  opacity: 1 !important;
+  pointer-events: auto;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+.modal-content {
+  background: rgba(17, 24, 39, 0.97);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  max-width: 700px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  position: relative;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+  animation: modalEnhancedIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.modal-content.modal-lg {
+  animation: modalEnhancedIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.modal-close-premium {
+  position: absolute;
+  top: 14px; right: 14px;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(253, 98, 94, 0.3);
+  background: rgba(253, 98, 94, 0.1);
+  color: #fd625e;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+  z-index: 10;
+  box-shadow: 0 0 12px rgba(253, 98, 94, 0.15);
+}
+.modal-close-premium:hover {
+  background: rgba(253, 98, 94, 0.2);
+  border-color: rgba(253, 98, 94, 0.5);
+  box-shadow: 0 0 20px rgba(253, 98, 94, 0.3);
+  transform: scale(1.1) rotate(90deg);
+}
+/* Report Generator Modal */
+.report-modal-body { padding: 20px; }
+.report-section { margin-bottom: 20px; }
+.report-section-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #d4a017;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.report-section-title i { font-size: 0.75rem; }
+.report-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.report-opt-btn {
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: #b0b0b0;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+.report-opt-btn:hover {
+  border-color: rgba(212, 160, 23, 0.3);
+  color: #d4a017;
+}
+.report-opt-btn.active {
+  background: rgba(212, 160, 23, 0.15);
+  border-color: rgba(212, 160, 23, 0.4);
+  color: #d4a017;
+  font-weight: 600;
+}
+.report-checkbox-group {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 6px;
+}
+.report-checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.78rem;
+  color: #b0b0b0;
+}
+.report-checkbox-item:hover {
+  border-color: rgba(212, 160, 23, 0.2);
+  background: rgba(212, 160, 23, 0.05);
+}
+.report-checkbox-item input[type="checkbox"] {
+  accent-color: #d4a017;
+  width: 14px; height: 14px;
+}
+.report-generate-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(212, 160, 23, 0.4);
+  background: linear-gradient(135deg, rgba(212, 160, 23, 0.15), rgba(212, 160, 23, 0.05));
+  color: #d4a017;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.report-generate-btn:hover {
+  background: linear-gradient(135deg, rgba(212, 160, 23, 0.25), rgba(212, 160, 23, 0.1));
+  box-shadow: 0 0 20px rgba(212, 160, 23, 0.2);
+  transform: translateY(-1px);
+}
+/* ========================================================================
+   24. FULLSCREEN MODAL — Focus mode for expanded content views
+   ======================================================================== */
+#fullscreen-modal .modal-content.modal-lg {
+  max-width: 96vw;
+  max-height: 96vh;
+  overflow: auto;
+  position: relative;
+  background: rgba(10, 14, 23, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.7), 0 0 60px rgba(212, 160, 23, 0.04);
+}
+#fullscreen-modal.active {
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+#fullscreen-modal .modal-overlay {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.fullscreen-scaled .kpi-value,
+.fullscreen-scaled .esb-value { font-size: 2em; }
+.fullscreen-scaled .pc-week span { font-size: 2rem; }
+.fullscreen-scaled .section-title { font-size: 1.5em; }
+.fullscreen-scaled .chart-container { min-height: 500px; }
+.fullscreen-scaled .priority-card .pc-value { font-size: 3.2rem; }
+.fullscreen-scaled .pc-label { font-size: 1.1rem; text-transform: uppercase; }
+.fullscreen-scaled .exec-stat-badge .esb-value { font-size: 1.8rem; }
+.fullscreen-scaled .exec-table { font-size: 0.95rem; }
+.fullscreen-scaled .exec-table th { padding: 10px 14px; font-size: 0.8rem; }
+.fullscreen-scaled .exec-table td { padding: 10px 14px; }
+.fullscreen-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.02);
+}
+.fullscreen-header h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fullscreen-body {
+  padding: 24px;
+  overflow: auto;
+  max-height: calc(96vh - 130px);
+}
+.fullscreen-body::-webkit-scrollbar { width: 6px; }
+.fullscreen-body::-webkit-scrollbar-track { background: transparent; }
+.fullscreen-body::-webkit-scrollbar-thumb {
+  background: rgba(212, 160, 23, 0.2);
+  border-radius: 3px;
+}
+.fullscreen-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 160, 23, 0.4);
+}
+.fullscreen-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.02);
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.3);
+}
+.fullscreen-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.35);
+}
+.fullscreen-breadcrumb span { color: var(--accent-gold); }
+.fullscreen-timestamp {
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.3);
+  font-variant-numeric: tabular-nums;
+}
+
+
+
+
+
+
+
+
+
+
+

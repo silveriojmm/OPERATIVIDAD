@@ -1,0 +1,338 @@
+/* ========================================================================
+   sidebar.css — Department sidebar, side panel, notification panel
+   Source: Sections 9-11 + Section 0 parts
+   ======================================================================== */
+
+/* ===== RIGHT SIDE PANEL ===== */
+.side-panel {
+  position: fixed;
+  right: 66px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 8px;
+  background: rgba(10, 14, 23, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 16px 0 0 16px;
+  border: 1px solid rgba(255,255,255,0.06);
+  border-right: none;
+  box-shadow: -4px 0 24px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+}
+.side-panel:hover {
+  background: rgba(10, 14, 23, 0.8);
+  border-color: rgba(255,255,255,0.1);
+  box-shadow: -4px 0 32px rgba(0,0,0,0.4), 0 0 20px rgba(212,160,23,0.05);
+}
+.side-panel-btn {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.04);
+  color: var(--text-secondary, #b0b0b0);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  transition: all 0.25s ease;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  overflow: visible;
+}
+.side-panel-btn:hover {
+  border-color: rgba(212,160,23,0.4);
+  color: #d4a017;
+  box-shadow: 0 0 16px rgba(212,160,23,0.25), 0 0 0 1px rgba(212,160,23,0.15);
+  transform: scale(1.12);
+  background: rgba(212,160,23,0.08);
+}
+.side-panel-btn:active { transform: scale(0.95); }
+.side-panel-btn .side-tooltip {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(10,14,23,0.95);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #e8e8e8;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 0.72rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  transform: translateY(-50%) translateX(5px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+}
+.side-panel-btn:hover .side-tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+.side-panel-divider {
+  height: 1px;
+  background: rgba(255,255,255,0.06);
+  margin: 2px 6px;
+}
+.side-panel-info {
+  text-align: center;
+  font-size: 0.6rem;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.3;
+  padding: 2px 0;
+  font-variant-numeric: tabular-nums;
+}
+.side-panel-info .sp-clock {
+  font-size: 0.72rem;
+  color: #e8e8e8;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.side-panel-info .sp-date {
+  font-size: 0.55rem;
+  color: rgba(255,255,255,0.35);
+}
+.side-panel-btn .notif-dot {
+  position: absolute;
+  top: 4px; right: 4px;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #fd625e;
+  box-shadow: 0 0 6px rgba(253,98,94,0.6);
+  animation: pulseBadge 2s infinite;
+}
+.side-panel-btn.excel-btn:hover { border-color: rgba(97,216,0,0.4); color: #61d800; box-shadow: 0 0 16px rgba(97,216,0,0.25); background: rgba(97,216,0,0.08); }
+.side-panel-btn.pdf-btn:hover { border-color: rgba(253,98,94,0.4); color: #fd625e; box-shadow: 0 0 16px rgba(253,98,94,0.25); background: rgba(253,98,94,0.08); }
+.side-panel-btn.ppt-btn:hover { border-color: rgba(212,160,23,0.4); color: #d4a017; box-shadow: 0 0 16px rgba(212,160,23,0.25); background: rgba(212,160,23,0.08); }
+/* ===== DEPARTMENT RIGHT SIDEBAR ===== */
+.dept-sidebar {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 149;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 6px;
+  background: rgba(10, 14, 23, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 16px 0 0 16px;
+  border: 1px solid rgba(255,255,255,0.06);
+  border-right: none;
+  box-shadow: -4px 0 24px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.dept-sidebar:hover {
+  background: rgba(10, 14, 23, 0.8);
+  border-color: rgba(255,255,255,0.1);
+}
+.dept-sidebar-title {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: #d4a017;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 4px 2px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  margin-bottom: 4px;
+}
+.dept-sidebar-title i { font-size: 0.7rem; }
+.dept-sidebar-btn {
+  position: relative;
+  width: 50px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.03);
+  color: var(--text-secondary, #b0b0b0);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  font-family: inherit;
+  transition: all 0.25s ease;
+  overflow: hidden;
+}
+.dept-sidebar-btn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px;
+  height: 100%;
+  border-radius: 3px 0 0 3px;
+  transition: all 0.25s ease;
+  opacity: 0.5;
+}
+.dept-sidebar-btn:hover {
+  border-color: rgba(212,160,23,0.3);
+  background: rgba(212,160,23,0.06);
+  color: #d4a017;
+  transform: scale(1.06);
+  box-shadow: 0 0 12px rgba(212,160,23,0.15);
+}
+.dept-sidebar-btn.active {
+  background: rgba(212,160,23,0.15);
+  border-color: rgba(212,160,23,0.5);
+  color: #d4a017;
+  font-weight: 700;
+  box-shadow: 0 0 16px rgba(212,160,23,0.2), inset 0 0 12px rgba(212,160,23,0.05);
+}
+.dept-sidebar-btn .dept-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dept-sidebar-btn .dept-tooltip {
+  position: absolute;
+  right: calc(100% + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(10,14,23,0.95);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #e8e8e8;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.68rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  transform: translateY(-50%) translateX(5px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+}
+.dept-sidebar-btn:hover .dept-tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+.dept-sidebar::-webkit-scrollbar { width: 3px; }
+.dept-sidebar::-webkit-scrollbar-track { background: transparent; }
+.dept-sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 3px; }
+/* ========================================================================
+   9. NOTIFICATION PANEL — Slide-in notification drawer
+   ======================================================================== */
+.notif-panel {
+  position: fixed;
+  top: 0;
+  right: -380px;
+  width: 360px;
+  height: 100vh;
+  background: rgba(10, 14, 23, 0.97);
+  border-left: 1px solid var(--border);
+  z-index: 200;
+  transition: right var(--transition-slow);
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: -8px 0 40px rgba(0, 0, 0, 0.5);
+}
+.notif-panel.open { right: 0; }
+.notif-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.notif-header h3 {
+  font-size: 1rem;
+  color: var(--accent-gold);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  text-shadow: 0 0 8px rgba(212, 160, 23, 0.2);
+}
+.notif-close {
+  width: 32px; height: 32px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+  font-size: 0.85rem;
+}
+.notif-close:hover {
+  color: var(--accent-red);
+  border-color: var(--accent-red);
+  background: rgba(253, 98, 94, 0.1);
+}
+.notif-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  max-height: calc(100vh - 130px);
+}
+.notif-item {
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  margin-bottom: 8px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  transition: all var(--transition-base);
+  animation: slideInRight 0.3s ease both;
+  cursor: default;
+  line-height: 1.4;
+}
+.notif-item:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+}
+.notif-item .notif-time {
+  font-size: 0.68rem;
+  color: var(--text-dim);
+  margin-top: 4px;
+  display: block;
+}
+.notif-footer {
+  display: flex;
+  gap: 8px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.notif-footer .btn { flex: 1; justify-content: center; }
+/* ========================================================================
+   10. DEPARTMENT SIDEBAR — Now in Section 0 (Migrated Inline Styles)
+   ======================================================================== */
+/* ========================================================================
+   11. SIDE PANEL — Now in Section 0 (Migrated Inline Styles)
+   ======================================================================== */
+
+
+
+
+
+
+
+
+
+

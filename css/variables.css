@@ -1,0 +1,109 @@
+/* ========================================================================
+   variables.css — CSS custom properties (:root variables)
+   Source: Section 1 :root declaration block
+   ======================================================================== */
+
+/* ================================================================
+   POLICÍA NACIONAL DOMINICANA — TACTICAL COMMAND CENTER
+   Ultra-Premium Power BI Dark Theme v10
+   Optimized Production Build — Task IDs: 6a, 5c
+   ================================================================ */
+/* ========================================================================
+   1. RESET & BASE — Global reset, root variables, body, links
+   ======================================================================== */
+:root {
+  /* Core colors */
+  --bg: #000000;
+  --bg-elevated: #0a0a0a;
+  --bg-card: rgba(255, 255, 255, 0.04);
+  --bg-card-hover: rgba(255, 255, 255, 0.07);
+  --bg-card-solid: #0a0a0a;
+  --bg-input: #0a0a0a;
+
+  /* Accent colors */
+  --accent-blue: #118dff;
+  --accent-gold: #d4a017;
+  --accent-green: #61d800;
+  --accent-red: #fd625e;
+  --accent-purple: #a669c2;
+  --accent-teal: #00b7c3;
+
+  /* Department label */
+  --dept-label: #d4a017;
+
+  /* Text */
+  --text-primary: #e8e8e8;
+  --text-secondary: #b0b0b0;
+  --text-muted: #777;
+  --text-dim: #555;
+
+  /* Borders */
+  --border: rgba(255, 255, 255, 0.07);
+  --border-light: rgba(255, 255, 255, 0.12);
+
+  /* Glass */
+  --glass-bg: rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(255, 255, 255, 0.07);
+
+  /* Glow shadows */
+  --shadow-glow-blue: 0 0 20px rgba(17, 141, 255, 0.3);
+  --shadow-glow-gold: 0 0 20px rgba(212, 160, 23, 0.3);
+  --shadow-glow-green: 0 0 20px rgba(97, 216, 0, 0.3);
+  --shadow-glow-red: 0 0 20px rgba(253, 98, 94, 0.3);
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.25s ease;
+  --transition-slow: 0.4s ease;
+
+  /* Header */
+  --header-height: auto;
+
+  /* Premium spacing (from v8) */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+
+  /* Premium typography (from v8) */
+  --text-xs: 0.68rem;
+  --text-sm: 0.78rem;
+  --text-base: 0.88rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-3xl: 3rem;
+
+  /* Premium shadows (from v8) */
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --shadow-card-hover: 0 12px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.08);
+
+  /* Glass depths (from v8) */
+  --glass-bg-deep: rgba(255, 255, 255, 0.06);
+  --glass-bg-ultra: rgba(255, 255, 255, 0.09);
+  --glass-border-hover: rgba(255, 255, 255, 0.18);
+
+  /* Gradient border (from v8) */
+  --gradient-border: linear-gradient(135deg, var(--accent-gold), var(--accent-blue), var(--accent-purple), var(--accent-teal));
+
+  /* Animation durations (from v8) */
+  --anim-fast: 0.2s;
+  --anim-base: 0.35s;
+  --anim-slow: 0.6s;
+  --anim-entrance: 0.5s;
+
+  /* Premium card gradient background */
+  --card-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.015) 100%);
+  --card-bg-hover: linear-gradient(145deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.025) 100%);
+}
+
+

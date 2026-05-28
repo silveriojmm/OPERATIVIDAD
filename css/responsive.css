@@ -1,0 +1,382 @@
+/* ========================================================================
+   responsive.css — ALL @media queries
+   Extracted from Section 27 and all other sections
+   ======================================================================== */
+
+@media (max-width: 768px) { .filter-grid-upgraded { grid-template-columns: 1fr; } }
+.btn-auto-reset {
+  padding: 7px 14px; border-radius: 8px;
+  border: 1px solid rgba(0,183,195,0.3); background: rgba(0,183,195,0.08);
+  color: #00b7c3; font-size: 0.75rem; font-weight: 600;
+  cursor: pointer; transition: all 0.2s ease; font-family: inherit;
+  display: inline-flex; align-items: center; gap: 5px;
+}
+@media (max-width: 1200px) {
+  .kpi-summary-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 768px) {
+  .kpi-summary-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .kpi-summary-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 1200px) {
+  .priority-grid-top { grid-template-columns: repeat(2, 1fr); }
+  .priority-grid-bottom { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 768px) {
+  .priority-grid-top { grid-template-columns: 1fr; }
+  .priority-grid-bottom { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .priority-grid-bottom { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  body { padding-right: 0; }
+}
+@media (min-width: 1440px) {
+  .container { max-width: 1600px; }
+  .priority-grid { grid-template-columns: repeat(6, 1fr); }
+  .exec-stat-badge { min-width: 200px; }
+}
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .priority-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .priority-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .pbi-filter-refresh-row { grid-template-columns: 1fr; }
+  .pbi-ranking-heatmap { grid-template-columns: 1fr; }
+  .filter-grid-upgraded { grid-template-columns: 1fr; }
+  .snapshot-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .header-title-premium { font-size: 1.8rem; letter-spacing: 2px; }
+  .header-subtitle-premium { font-size: 0.9rem; }
+  .chart-container { min-height: 350px; }
+}
+@media (max-width: 768px) {
+  body { padding-right: 0; }
+  .side-panel, .dept-sidebar { display: none; }
+  .priority-grid { grid-template-columns: 1fr; gap: 14px; }
+  .priority-card { padding: 16px; }
+  .exec-summary-bar { flex-direction: column; }
+  .exec-stat-badge { min-width: 100%; }
+  .header-logo { height: 50px; filter: none; box-shadow: none; }
+  .header-title-premium { font-size: 1.2rem; letter-spacing: 1px; }
+  .header-subtitle-premium { font-size: 0.75rem; letter-spacing: 1px; }
+  .pbi-filter-refresh-row { grid-template-columns: 1fr; }
+  .pbi-ranking-heatmap { grid-template-columns: 1fr; }
+  .filter-grid-upgraded { grid-template-columns: 1fr; }
+  .chart-tabs { flex-wrap: nowrap; overflow-x: auto; padding: 2px; }
+  .chart-tab, .chart-tab.premium { min-height: 44px; padding: 10px 14px; }
+  .snapshot-grid { grid-template-columns: 1fr; }
+  .footer-grid { flex-direction: column; text-align: center; }
+  .modal-content { max-width: 95vw; padding: 16px; border-radius: var(--radius-lg); }
+  #notif-panel { width: 100%; right: -100%; }
+  .ranking-item { padding: 10px 12px; }
+  .kpi-metric-card { min-width: 100%; padding: 16px; flex-direction: row; justify-content: space-between; text-align: left; }
+  .kpi-metric-card .kpi-metric-value { font-size: 2rem; }
+  .exec-table thead th { font-size: 0.72rem; padding: 10px 12px; }
+  .exec-table td { padding: 10px 12px; font-size: 0.82rem; }
+  .pbi-section-divider { margin: 20px 0; }
+  .chart-container { min-height: 280px; }
+  .section-title { font-size: 1.15rem; }
+  .btn-apply-filter, .btn-reset-filter, .btn-auto-reset { min-height: 44px; }
+  .dept-sidebar-btn, .dept-sidebar-btn.enhanced { min-height: 44px; min-width: 44px; }
+  .icon-btn { min-width: 44px; min-height: 44px; }
+  .glass-card-premium { padding: 16px; border-radius: var(--radius-md); backdrop-filter: blur(16px); }
+}
+@media (max-width: 479px) {
+  html { font-size: 13px; }
+  .container { padding: 0 10px; }
+  .header-logo { height: 40px; filter: none; box-shadow: none; }
+  .header-title-premium { font-size: 1rem; letter-spacing: 0.5px; }
+  .header-subtitle-premium { font-size: 0.65rem; }
+  .priority-card { padding: 18px; }
+  .priority-card .pc-value { font-size: 1.6rem; }
+  .glass-card { padding: 14px; }
+  .upload-zone { padding: 24px 12px; }
+  .kpi-metric-card .kpi-metric-value { font-size: 2rem; }
+  .chart-container { min-height: 240px; }
+  .glass-card-premium { padding: 14px; }
+}
+@media (max-width: 768px) {
+  .toast-container { right: 12px; left: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .ambient-orb,
+  .marquee-track,
+  #particle-canvas {
+    display: none !important;
+  }
+}
+@media print {
+  body { background: #fff !important; color: #000 !important; padding: 0 !important; font-size: 11px !important; }
+  .side-panel, .dept-sidebar, .ambient-orb, #particle-canvas,
+  #marquee-bar, .loading-overlay, .notif-panel,
+  .toast-container, .comparison-tooltip, .category-chips,
+  .pbi-filter-refresh-row, .btn, .btn-apply-filter, .btn-reset-filter,
+  .refresh-btn, .btn-auto-reset, .export-bar,
+  .dept-mobile-toggle, .dblclick-expand-hint,
+  #upload-zone, .sheets-connect-section,
+  .chart-tabs, .upload-zone { display: none !important; }
+  .glass-card { background: #f8f8f8 !important; border-color: #ddd !important; backdrop-filter: none !important; box-shadow: none !important; break-inside: avoid; }
+  #header { background: #fff !important; backdrop-filter: none !important; box-shadow: none !important; }
+  #header::after { display: none; }
+  .footer-premium { background: #f8f8f8 !important; }
+  .footer-premium::before { display: none; }
+  /* Show key sections in print */
+  .pbi-row { page-break-inside: avoid; margin-bottom: 10px !important; }
+  .priority-card { background: #f0f0f0 !important; border: 1px solid #ccc !important; color: #000 !important; break-inside: avoid; }
+  .priority-card * { color: #000 !important; }
+  .kpi-metric-card { background: #f0f0f0 !important; border: 1px solid #ccc !important; color: #000 !important; }
+  .kpi-metric-card * { color: #333 !important; }
+  .section-title { color: #1a1a1a !important; }
+  .section-icon { display: none !important; }
+  /* Print-friendly header */
+  .header-title-premium { color: #1a1a1a !important; }
+  .header-subtitle-premium { color: #333 !important; }
+  /* Chart containers */
+  .chart-container { height: 250px !important; break-inside: avoid; }
+  /* Ensure main content fills width */
+  #main-content { margin-left: 0 !important; margin-right: 0 !important; }
+  .container { max-width: 100% !important; padding: 0 10px !important; }
+  /* Executive table */
+  .exec-table { font-size: 10px !important; }
+  /* A4 paper optimization */
+  @page { size: A4; margin: 12mm; }
+}
+@media (max-width: 768px) {
+  .premium-date-input {
+    width: 100%;
+    min-height: 44px;
+    font-size: 0.85rem;
+  }
+  .date-range {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .date-sep {
+    display: none;
+  }
+  .filter-grid-upgraded {
+    gap: 12px;
+  }
+  /* Show mobile dept toggle on small screens */
+  .dept-mobile-toggle {
+    display: flex;
+  }
+  /* Dept sidebar becomes slide-in overlay on mobile */
+  .dept-sidebar {
+    position: fixed;
+    right: -80px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 155;
+    transition: right 0.3s ease;
+  }
+  .dept-sidebar.mobile-open {
+    right: 0;
+  }
+}
+@media (max-width: 768px) {
+  .chart-container {
+    min-height: 280px !important;
+  }
+  .chart-card {
+    padding: 14px;
+  }
+  .chart-tabs {
+    gap: 0;
+    padding: 2px;
+  }
+  .chart-tab {
+    padding: 8px 10px;
+    font-size: 0.7rem;
+  }
+}
+@media (max-width: 768px) {
+  body {
+    padding-right: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  /* Hide side panel completely on mobile */
+  .side-panel {
+    display: none !important;
+  }
+  /* Department sidebar becomes bottom sheet on mobile */
+  .dept-sidebar {
+    position: fixed;
+    right: 0;
+    left: 0;
+    bottom: -100%;
+    top: auto;
+    transform: none;
+    width: 100%;
+    max-height: 55vh;
+    border-radius: 20px 20px 0 0;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: none;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 16px 12px;
+    gap: 8px;
+    box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.6);
+    transition: bottom 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: 160;
+  }
+  .dept-sidebar.mobile-open {
+    bottom: 0;
+  }
+  .dept-sidebar-title {
+    width: 100%;
+    justify-content: center;
+    font-size: 0.72rem;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .dept-sidebar-btn {
+    width: auto;
+    min-width: 70px;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 10px;
+    font-size: 0.72rem;
+  }
+  .dept-sidebar-btn .dept-tooltip {
+    display: none;
+  }
+  /* Mobile overlay backdrop for dept sidebar */
+  .dept-sidebar.mobile-open::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: -1;
+    border-radius: 0;
+  }
+  /* Mobile dept toggle button */
+  .dept-mobile-toggle {
+    display: flex;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    z-index: 155;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 16px rgba(212, 160, 23, 0.15);
+  }
+  /* KPI grid improvements on mobile */
+  .kpi-summary-grid {
+    gap: 10px;
+  }
+  .kpi-metric-card {
+    min-height: auto;
+    padding: 16px 12px;
+  }
+  .kpi-metric-card .kpi-metric-value {
+    font-size: 1.6rem;
+  }
+  /* Priority grid mobile improvements */
+  .priority-grid-top {
+    gap: 10px;
+  }
+  .priority-grid-bottom {
+    gap: 8px;
+  }
+  .priority-card {
+    padding: 14px;
+  }
+  /* Chart card mobile improvements */
+  .chart-card {
+    padding: 14px;
+    border-radius: 12px;
+  }
+  .chart-card h3 {
+    font-size: 0.8rem;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+  }
+  /* PBI ranking/heatmap stack vertically on mobile */
+  .pbi-ranking-heatmap {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  /* Footer mobile improvements */
+  .footer-grid {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+    padding: 8px 0;
+  }
+  .footer-logo-col {
+    justify-content: center;
+  }
+  .footer-center-col {
+    padding: 0;
+  }
+  /* Header compact on mobile */
+  .header-title-premium {
+    font-size: 1.2rem !important;
+    letter-spacing: 1px;
+  }
+  .header-subtitle-premium {
+    font-size: 0.8rem;
+  }
+  .header-logo-wrapper {
+    width: auto;
+    height: auto;
+    padding: 0;
+  }
+  .header-logo-wrapper .header-logo {
+    height: 55px !important;
+  }
+}
+@media (max-width: 900px) {
+  .dd-debi-dashboard { flex-direction: column; gap: 20px; }
+  .dd-debi-chart-wrap { margin: 0 auto; }
+  .dd-debi-details { grid-template-columns: 1fr; }
+}
+@media (max-width: 1200px) {
+  .dd-kpi-grid { grid-template-columns: repeat(5, 1fr); }
+  .dd-ta-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .dd-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .dd-topbar { flex-wrap: wrap; gap: 8px; }
+  .dd-topbar-center { order: -1; width: 100%; justify-content: center; }
+  .dd-header-title { font-size: 1.2rem; }
+}
+/* ========================================================================
+   27. RESPONSIVE DESIGN — Breakpoints for all screen sizes
+   ======================================================================== */
+/* Large desktop (1440px+) */
+/* Desktop (1024px - 1439px) */
+/* Tablet (768px - 1023px) */
+/* Mobile (< 768px) */
+/* Small Mobile (< 480px) */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

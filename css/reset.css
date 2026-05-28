@@ -1,0 +1,96 @@
+/* ========================================================================
+   reset.css — Reset, base, body, links, scrollbar, selection
+   Source: Sections 1-3
+   ======================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+body {
+  background: var(--bg);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--text-primary);
+  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding-right: 128px;
+}
+/* Ensure footer sticks to bottom */
+#main-content {
+  flex: 1 0 auto;
+}
+a {
+  color: var(--accent-blue);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+a:hover { color: #4da8ff; }
+img { max-width: 100%; display: block; height: auto; }
+/* ========================================================================
+   2. CUSTOM SCROLLBAR — Premium scrollbar with gold hover accent
+   ======================================================================== */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 160, 23, 0.2);
+  box-shadow: 0 0 8px rgba(212, 160, 23, 0.15);
+  border-color: rgba(212, 160, 23, 0.15);
+}
+::-webkit-scrollbar-corner { background: rgba(255, 255, 255, 0.02); }
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.1) rgba(255, 255, 255, 0.02);
+}
+/* ========================================================================
+   3. SELECTION & TABULAR NUMS — Text selection highlight, numeric alignment
+   ======================================================================== */
+::selection {
+  background: rgba(17, 141, 255, 0.3);
+  color: #fff;
+}
+.tabular-nums,
+.kpi-value,
+.pc-week span,
+.esb-value,
+.clock,
+.loading-percent,
+.ranking-score,
+.header-clock,
+.refresh-time,
+#countdown-text,
+#last-updated,
+.notif-count,
+.sp-clock,
+.fc-version {
+  font-variant-numeric: tabular-nums;
+}
+
+
+
+
+
+
+
+
+

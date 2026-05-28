@@ -1,0 +1,158 @@
+/* ========================================================================
+   footer.css — Footer premium
+   Source: Section 22
+   ======================================================================== */
+
+/* ===== FOOTER BOTTOM BAR ===== */
+/* ========================================================================
+   22. FOOTER PREMIUM — Animated gradient border, multi-column layout
+   ======================================================================== */
+.footer-premium {
+  background: #000000;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 28px 0 20px;
+  position: relative;
+  z-index: 10;
+}
+/* Animated gradient top border */
+.footer-premium::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(212, 160, 23, 0.5),
+    rgba(17, 141, 255, 0.4),
+    rgba(166, 105, 194, 0.4),
+    rgba(0, 183, 195, 0.3),
+    rgba(212, 160, 23, 0.5),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: gradientShift 6s linear infinite;
+  opacity: 0.8;
+}
+/* Gradient overlay at bottom — removed for clean solid black matching logo background */
+.footer-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+  padding: 4px 0;
+}
+.footer-logo-col {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.footer-logo-col img {
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+  filter: none;
+  opacity: 1;
+  transition: transform 0.3s ease, filter 0.3s ease, opacity 0.3s ease;
+  box-shadow: none;
+}
+.footer-logo-col img:hover {
+  opacity: 1;
+  transform: scale(1.03);
+  filter: none;
+}
+.footer-center-col {
+  text-align: center;
+  flex: 1;
+  min-width: 200px;
+  padding: 0 20px;
+}
+.footer-center-col .fc-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #d4a017;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+.footer-center-col .fc-subtitle {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.4);
+  margin-bottom: 8px;
+}
+.footer-center-col .fc-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 16px;
+  border-radius: 20px;
+  background: rgba(97, 216, 0, 0.1);
+  border: 1px solid rgba(97, 216, 0, 0.2);
+  color: #61d800;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  margin-bottom: 6px;
+  box-shadow: 0 0 12px rgba(97, 216, 0, 0.15);
+}
+.footer-center-col .fc-copy {
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.25);
+}
+.footer-center-col .fc-version {
+  font-size: 0.6rem;
+  color: rgba(255, 255, 255, 0.18);
+  margin-top: 2px;
+}
+.footer-bottom-bar {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.footer-bottom-bar .fb-version,
+.footer-bottom-bar .fb-timestamp {
+  font-size: 0.6rem;
+  color: rgba(255, 255, 255, 0.15);
+  letter-spacing: 0.5px;
+}
+.footer-bottom-bar .fb-left,
+.footer-bottom-bar .fb-right {
+  font-size: 0.6rem;
+  color: rgba(255, 255, 255, 0.2);
+  letter-spacing: 0.3px;
+}
+.footer-bottom-bar .fb-center {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.6rem;
+  color: rgba(255, 255, 255, 0.25);
+}
+.footer-bottom-bar .fb-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--accent-green);
+  box-shadow: 0 0 6px rgba(97, 216, 0, 0.5);
+  animation: statusPulse 2s infinite;
+}
+.footer-gradient-line {
+  height: 2px;
+  margin-top: 12px;
+  background: linear-gradient(90deg, transparent, rgba(212,160,23,0.3), rgba(17,141,255,0.2), rgba(166,105,194,0.2), rgba(212,160,23,0.3), transparent);
+  background-size: 200% 100%;
+  animation: gradientShift 8s linear infinite;
+  opacity: 0.4;
+  border-radius: 2px;
+}
+
+
+
+
+
+
+
+
