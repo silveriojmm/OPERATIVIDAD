@@ -49,14 +49,14 @@ function exportExcel() {
  * Exporta una captura del dashboard como imagen PNG simulando PDF.
  */
 function exportPDF() {
-  showToast('Generando PDF...', 'info');
+  showToast('Generando imagen PNG...', 'info');
   var element = document.querySelector('main') || document.body;
   if (typeof html2canvas === 'undefined') { showToast('Libreria html2canvas no disponible', 'error'); return; }
   html2canvas(element, { backgroundColor: '#0a0e17', scale: 2, useCORS: true, logging: false, windowWidth: 1400 }).then(function(canvas) {
     var imgData = canvas.toDataURL('image/png'); var link = document.createElement('a');
     link.download = 'DN-Z45' + getExportFileSuffix() + '.png'; link.href = imgData; link.click();
     showToast('Imagen del dashboard descargada', 'success');
-  }).catch(function(err) { showToast('Error al generar PDF: ' + err.message, 'error'); });
+  }).catch(function(err) { showToast('Error al generar imagen PNG: ' + err.message, 'error'); });
 }
 
 /**
@@ -361,7 +361,7 @@ function generateReportExcel(sections) {
  */
 function generateReportPDF(sections) {
   if (typeof html2canvas === 'undefined') { showToast('Libreria html2canvas no disponible', 'error'); return; }
-  showToast('Generando reporte PDF...', 'info');
+  showToast('Generando reporte como imagen PNG...', 'info');
   var reportDiv = document.createElement('div');
   reportDiv.style.cssText = 'position:fixed;top:0;left:0;width:1200px;padding:40px;background:#0a0e17;color:#fff;font-family:Segoe UI,sans-serif;z-index:9999;overflow:hidden;';
   var html = '<div style="text-align:center;margin-bottom:30px"><h1 style="color:#d4a017;font-size:28px">GESTION DE OPERATIVIDAD</h1><h2 style="color:#fff;font-size:20px">Direccion Regional Central del Distrito Nacional Z45</h2></div>';
@@ -376,8 +376,8 @@ function generateReportPDF(sections) {
     html2canvas(reportDiv, { backgroundColor: '#0a0e17', scale: 2, useCORS: true, logging: false }).then(function(canvas) {
       document.body.removeChild(reportDiv); var link = document.createElement('a');
       link.download = 'Reporte-DN-Z45' + getExportFileSuffix() + '.png'; link.href = canvas.toDataURL('image/png'); link.click();
-      showToast('Reporte PDF generado', 'success');
-    }).catch(function(err) { document.body.removeChild(reportDiv); showToast('Error generando PDF: ' + err.message, 'error'); });
+      showToast('Reporte PNG generado', 'success');
+    }).catch(function(err) { document.body.removeChild(reportDiv); showToast('Error generando imagen PNG: ' + err.message, 'error'); });
   }, 500);
 }
 
