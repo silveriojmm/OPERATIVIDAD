@@ -10,7 +10,8 @@
 <meta name="keywords" content="Policia Nacional Dominicana, DN Z45, operatividad, dashboard, inteligencia policial, Distrito Nacional">
 <meta name="author" content="Policia Nacional Dominicana — Direccion Central DN Z45">
 <meta name="robots" content="noindex, nofollow">
-<link rel="canonical" href="https://dnz45.gob.do/">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
 
 <!-- Open Graph / Social Sharing -->
 <meta property="og:title" content="Operatividad DN Z45 — Centro de Comando Tactico">
@@ -62,6 +63,7 @@
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
 </head>
 <body>
+<a class="skip-to-content" href="#main-content">Saltar al contenido principal</a>
 
 <noscript>
   <div style="position:fixed;inset:0;background:#0a0e17;color:#e8e8e8;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;text-align:center;padding:2rem;z-index:99999">
@@ -96,7 +98,7 @@
     <div class="loading-text" id="loading-text">INICIALIZANDO SISTEMA</div>
     <div class="loading-sub">Direccion Central de Analisis y Documentacion Delictiva, P.N.</div>
     <div class="loading-bar"><div class="loading-fill" id="loading-fill"></div></div>
-    <div class="loading-percent" id="loading-percent">0%</div>
+    <div class="loading-percent" id="loading-percent" aria-hidden="true">0%</div>
   </div>
 </div>
 
@@ -212,9 +214,9 @@
   </button>
 
   <!-- PDF Export -->
-  <button class="side-panel-btn pdf-btn" onclick="exportPDF()" title="Exportar PDF" aria-label="Exportar a PDF">
+  <button class="side-panel-btn pdf-btn" onclick="exportPDF()" title="Exportar imagen PNG" aria-label="Exportar imagen PNG">
     <i class="fa-solid fa-file-pdf"></i>
-    <span class="side-tooltip">Exportar PDF</span>
+    <span class="side-tooltip">Exportar imagen PNG</span>
   </button>
 
   <!-- PowerPoint Export -->
@@ -258,7 +260,7 @@
 </button>
 
 <!-- Main content wrapper for footer stickiness -->
-<main id="main-content">
+<main id="main-content" tabindex="-1">
 
 <!-- ============================================================ -->
 <!-- ===== POWER BI STYLE DASHBOARD LAYOUT ===== -->
@@ -691,7 +693,7 @@
         <div class="report-section-title"><i class="fa-solid fa-file-export"></i> Formato</div>
         <div class="report-options">
           <button class="report-opt-btn active" data-format="excel" onclick="selectReportFormat('excel',this)"><i class="fa-solid fa-file-excel"></i> Excel</button>
-          <button class="report-opt-btn" data-format="pdf" onclick="selectReportFormat('pdf',this)"><i class="fa-solid fa-file-pdf"></i> PDF</button>
+          <button class="report-opt-btn" data-format="pdf" onclick="selectReportFormat('pdf',this)"><i class="fa-solid fa-file-image"></i> Imagen PNG</button>
           <button class="report-opt-btn" data-format="ppt" onclick="selectReportFormat('ppt',this)"><i class="fa-solid fa-file-powerpoint"></i> PowerPoint</button>
         </div>
       </div>
@@ -720,7 +722,7 @@
     <div style="padding:20px">
       <div style="display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:0.85rem">
         <kbd style="background:rgba(255,255,255,0.08);padding:2px 8px;border-radius:4px;border:1px solid rgba(255,255,255,0.1);color:#d4a017;font-family:monospace">E</kbd><span style="color:#b0b0b0">Exportar Excel</span>
-        <kbd style="background:rgba(255,255,255,0.08);padding:2px 8px;border-radius:4px;border:1px solid rgba(255,255,255,0.1);color:#fd625e;font-family:monospace">P</kbd><span style="color:#b0b0b0">Exportar PDF</span>
+        <kbd style="background:rgba(255,255,255,0.08);padding:2px 8px;border-radius:4px;border:1px solid rgba(255,255,255,0.1);color:#fd625e;font-family:monospace">P</kbd><span style="color:#b0b0b0">Exportar imagen PNG</span>
         <kbd style="background:rgba(255,255,255,0.08);padding:2px 8px;border-radius:4px;border:1px solid rgba(255,255,255,0.1);color:#d4a017;font-family:monospace">G</kbd><span style="color:#b0b0b0">Generar PPT</span>
         <kbd style="background:rgba(255,255,255,0.08);padding:2px 8px;border-radius:4px;border:1px solid rgba(255,255,255,0.1);color:#118dff;font-family:monospace">F</kbd><span style="color:#b0b0b0">Pantalla completa</span>
         <kbd style="background:rgba(255,255,255,0.08);padding:2px 8px;border-radius:4px;border:1px solid rgba(255,255,255,0.1);color:#61d800;font-family:monospace">R</kbd><span style="color:#b0b0b0">Actualizar datos</span>
@@ -777,7 +779,7 @@
         <div class="dd-status-badge" id="dd-status-badge">NIVEL: MODERADO</div>
         <div class="dd-var-badge" id="dd-var-badge">+0.0%</div>
         <div class="dd-export-toolbar">
-          <button class="dd-tool-btn" onclick="ddExportPDF()" title="PDF"><i class="fa-solid fa-file-pdf"></i></button>
+          <button class="dd-tool-btn" onclick="ddExportPDF()" title="Imprimir o guardar PDF" aria-label="Imprimir o guardar PDF"><i class="fa-solid fa-file-pdf"></i></button>
           <button class="dd-tool-btn" onclick="ddExportExcel()" title="Excel"><i class="fa-solid fa-file-excel"></i></button>
           <button class="dd-tool-btn" onclick="ddExportPPT()" title="PPT"><i class="fa-solid fa-file-powerpoint"></i></button>
           <button class="dd-tool-btn" onclick="ddPrint()" title="Imprimir"><i class="fa-solid fa-print"></i></button>
