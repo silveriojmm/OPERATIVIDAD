@@ -49,3 +49,44 @@ Comprobar cálculos y filtros, casos vacíos, valores inválidos, diseño móvil
 **Servicios:** GitHub para conservar versiones del código. Las bibliotecas se usan para visualización/exportación. Cualquier integración con datos reales, procedimiento institucional o servicio privado queda fuera de este README público.
 
 **Autor:** José Manuel Martínez Silverio.
+
+## Inventario técnico auditado
+Corte público main, commit 7c6d399b, anterior a este inventario. Recuento de líneas físicas (incluye comentarios y líneas vacías), no de instrucciones ejecutables. Por privacidad, los archivos que puedan contener o describir información institucional se agrupan por formato sin publicar nombres ni contenido.
+
+| Lenguaje | Archivos auditados | Líneas |
+|---|---:|---:|
+| HTML | 1 | 1,003 |
+| CSS | 15 | 4,850 |
+| JavaScript | 10 | 2,866 |
+| **Total código auditado** | **26** | **8,719** |
+
+| Archivo | Líneas | Función |
+|---|---:|---|
+| index.html | 1,003 | Marcado de interfaz |
+| serve.js | 93 | Servidor de desarrollo |
+| css/animations.css | 263 | Animaciones |
+| css/cards.css | 741 | Tarjetas y rejillas |
+| css/charts.css | 118 | Presentación gráfica |
+| css/enhancements.css | 714 | Mejoras visuales |
+| css/filters.css | 211 | Controles y filtros |
+| css/footer.css | 158 | Pie de página |
+| css/header.css | 388 | Encabezado |
+| css/loading.css | 180 | Estados de carga |
+| css/modals.css | 262 | Ventanas y diálogos |
+| css/reset.css | 96 | Estilos base |
+| css/responsive.css | 382 | Adaptación a pantallas |
+| css/sidebar.css | 338 | Navegación lateral |
+| css/tables.css | 359 | Presentación de tablas |
+| css/utilities.css | 531 | Clases auxiliares |
+| css/variables.css | 109 | Tokens de diseño |
+| js/app.js | 152 | Inicialización |
+| js/charts.js | 132 | Representaciones gráficas |
+| js/components.js | 407 | Componentes de interfaz |
+| js/dashboard.js | 454 | Composición de la interfaz |
+| js/effects.js | 199 | Efectos visuales |
+| js/export.js | 393 | Herramientas de exportación |
+| js/fullscreen.js | 542 | Vistas ampliadas |
+| js/ui-utils.js | 219 | Ayudas de interfaz |
+| js/utils.js | 275 | Utilidades JavaScript |
+
+Árbol general: raíz index.html, serve.js y README; carpetas css/ y js/ con los módulos de la tabla y recursos agrupados. Inventario excluido (metadata únicamente): 2 CSS, 4 JS, 1 JSON y 2 imágenes PNG. Total de 36 archivos en el corte (26 archivos de código auditados + README + 9 agrupados). El conteo de 8,719 líneas no representa todo el repositorio. Los datos y configuraciones institucionales deben mantenerse fuera de las guías públicas.
