@@ -12,7 +12,13 @@ function showToast(msg, type) {
   var icons = { success: '\u2705', error: '\u274C', info: '\u2139\uFE0F', warning: '\u26A0\uFE0F' };
   var toast = document.createElement('div');
   toast.className = 'toast ' + type;
-  toast.innerHTML = '<span>' + (icons[type] || '\u2139\uFE0F') + '</span><span>' + msg + '</span>';
+  toast.setAttribute('role', type === 'error' ? 'alert' : 'status');
+  var icon = document.createElement('span');
+  icon.setAttribute('aria-hidden', 'true');
+  icon.textContent = icons[type] || '\u2139\uFE0F';
+  var text = document.createElement('span');
+  text.textContent = String(msg == null ? '' : msg);
+  toast.append(icon, text);
   document.body.appendChild(toast);
   setTimeout(function() {
     toast.style.opacity = '0';
@@ -187,11 +193,17 @@ function clearAllNotifications() { notifications = []; renderNotificationList();
 /**
  * Renderiza la lista de notificaciones en el panel.
  */
+function escapeNotificationText(value) {
+  var span = document.createElement('span');
+  span.textContent = String(value == null ? '' : value);
+  return span.innerHTML;
+}
+
 function renderNotificationList() {
   var listEl = document.getElementById('notif-list'); if (!listEl) return;
   if (notifications.length === 0) { listEl.innerHTML = '<div style="text-align:center;padding:20px;color:rgba(255,255,255,0.4)"><i class="fa-solid fa-bell-slash" style="font-size:24px;margin-bottom:8px;display:block"></i>Sin notificaciones</div>'; return; }
   var html = ''; var typeIcons = { info: 'fa-circle-info', warning: 'fa-triangle-exclamation', success: 'fa-circle-check', error: 'fa-circle-xmark' }; var typeColors = { info: '#118dff', warning: '#d4a017', success: '#61d800', error: '#fd625e' };
-  for (var i = 0; i < Math.min(notifications.length, 20); i++) { var n = notifications[i]; var icon = typeIcons[n.type] || 'fa-circle-info'; var color = typeColors[n.type] || '#118dff'; html += '<div class="notif-item' + (n.read ? ' read' : '') + '"><i class="fa-solid ' + icon + '" style="color:' + color + '"></i><div class="notif-text">' + n.message + '</div><div class="notif-time">' + n.time.toLocaleTimeString('es-DO') + '</div></div>'; }
+  for (var i = 0; i < Math.min(notifications.length, 20); i++) { var n = notifications[i]; var icon = typeIcons[n.type] || 'fa-circle-info'; var color = typeColors[n.type] || '#118dff'; html += '<div class="notif-item' + (n.read ? ' read' : '') + '"><i class="fa-solid ' + icon + '" style="color:' + color + '"></i><div class="notif-text">' + escapeNotificationText(n.message) + '</div><div class="notif-time">' + n.time.toLocaleTimeString('es-DO') + '</div></div>'; }
   listEl.innerHTML = html;
 }
 
@@ -210,10 +222,10 @@ function closeShortcuts() { var modal = document.getElementById('shortcuts-modal
 /**
  * Guarda el estado actual del dashboard en la URL (departamento, fuente, busqueda).
  */
-function saveStateToUrl() { try { var params = new URLSearchParams(); if (selectedDept !== 'ALL') params.set('dept', selectedDept); if (sheetsUrl) params.set('sheets', sheetsUrl); var searchEl = document.getElementById('search-input'); if (searchEl && searchEl.value) params.set('q', searchEl.value); var newUrl = window.location.pathname + (params.toString() ? '?' + params.toString() : ''); window.history.replaceState({}, '', newUrl); } catch (e) {} }
+function saveStateToUrl() { try { var params = new URLSearchParams(); if (selectedDept !== 'ALL') params.set('dept', selectedDept); /* Source URLs and searches are not written to the address bar. */ var newUrl = window.location.pathname + (params.toString() ? '?' + params.toString() : ''); window.history.replaceState({}, '', newUrl); } catch (e) {} }
 
 /**
  * Carga el estado del dashboard desde los parametros de la URL.
  */
-function loadStateFromUrl() { try { var params = new URLSearchParams(window.location.search); var dept = params.get('dept'); if (dept && DEPARTMENTS.indexOf(dept) !== -1) { selectedDept = dept; } var sheetsParam = params.get('sheets'); if (sheetsParam) { sheetsUrl = sheetsParam; var urlInput = document.getElementById('sheets-url'); if (urlInput) urlInput.value = sheetsParam; } var q = params.get('q'); if (q) { var searchEl = document.getElementById('search-input'); if (searchEl) searchEl.value = q; } } catch (e) {} }
+function loadStateFromUrl() { try { var params = new URLSearchParams(window.location.search); var dept = params.get('dept'); if (dept && DEPARTMENTS.indexOf(dept) !== -1) { selectedDept = dept; } /* Do not trust inbound source or search parameters; require user entry. */ if (params.has('sheets') || params.has('q')) { params.delete('sheets'); params.delete('q'); window.history.replaceState({}, '', window.location.pathname + (params.toString() ? '?' + params.toString() : '')); } } catch (e) {} }
 
